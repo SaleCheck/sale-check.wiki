@@ -26,7 +26,6 @@ CRUD operations in `sale-check` follow a RESTful API pattern:
 4. **Delete**: DELETE request to remove a resource.
 
 All operations require authentication and authorization. The frontend communicates with the backend API, which manages data persistence and business logic.
-
 ```mermaid
 flowchart TD
   subgraph User Sync
@@ -36,7 +35,9 @@ flowchart TD
     E --> F[Firestore users/uid Document Deleted]
     E --> G[Storage users/avatar/uid/ Files Deleted]
   end
-
+```
+```mermaid
+flowchart TD
   subgraph Product CRUD
     H[Frontend] -- POST /createProductToCheck --> I[Backend API]
     I -- Add to Firestore --> J[productsToCheck Collection]
