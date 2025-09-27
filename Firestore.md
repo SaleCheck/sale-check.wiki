@@ -28,16 +28,6 @@ CRUD operations in `sale-check` follow a RESTful API pattern:
 All operations require authentication and authorization. The frontend communicates with the backend API, which manages data persistence and business logic.
 ```mermaid
 flowchart TD
-  subgraph User Sync
-    A[User Created in Firebase Auth] -- onCreate Trigger --> B[copyUserObjectToFirestore Cloud Function]
-    B --> C[Firestore users/uid Document Created/Updated]
-    D[User Deleted in Firebase Auth] -- onDelete Trigger --> E[deleteUserObjectFromFirestore Cloud Function]
-    E --> F[Firestore users/uid Document Deleted]
-    E --> G[Storage users/avatar/uid/ Files Deleted]
-  end
-```
-```mermaid
-flowchart TD
   subgraph Product CRUD
     H[Frontend] -- POST /createProductToCheck --> I[Backend API]
     I -- Add to Firestore --> J[productsToCheck Collection]
@@ -47,6 +37,16 @@ flowchart TD
     I -- Update in Firestore --> J
     H -- DELETE /deleteProductToCheck --> I
     I -- Delete from Firestore & Storage --> J
+  end
+```
+```mermaid
+flowchart TD
+  subgraph User Sync
+    A[User Created in Firebase Auth] -- onCreate Trigger --> B[copyUserObjectToFirestore Cloud Function]
+    B --> C[Firestore users/uid Document Created/Updated]
+    D[User Deleted in Firebase Auth] -- onDelete Trigger --> E[deleteUserObjectFromFirestore Cloud Function]
+    E --> F[Firestore users/uid Document Deleted]
+    E --> G[Storage users/avatar/uid/ Files Deleted]
   end
 ```
 
